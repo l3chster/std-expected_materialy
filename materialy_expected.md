@@ -321,9 +321,9 @@ Po przeczytaniu spróbuj wyjaśnić własnymi słowami:
 
 | Źródło | Po co do niego zajrzeć |
 |---|---|
-| [C++ Stories — `std::expected`: Monadic Extensions](https://www.cppstories.com/2024/expected-cpp23-monadic/) | Wyjaśnienia z przykładami; zacznij od części o `and_then` i `transform` |
-| [P0323R12 — propozycja `std::expected`](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p0323r12.html) | Motywacja i uzasadnienie projektu; dokument poprzedza ostateczną postać części interfejsu |
-| [P2505R5 — operacje monadyczne](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2505r5.html) | Historia dodania metod łączących operacje; przy szczegółach używaj też specyfikacji |
+| [C++ Stories - `std::expected`: Monadic Extensions](https://www.cppstories.com/2024/expected-cpp23-monadic/) | Wyjaśnienia z przykładami; zacznij od części o `and_then` i `transform` |
+| [P0323R12 - propozycja `std::expected`](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p0323r12.html) | Motywacja i uzasadnienie projektu; dokument poprzedza ostateczną postać części interfejsu |
+| [P2505R5 - operacje monadyczne](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2022/p2505r5.html) | Historia dodania metod łączących operacje; przy szczegółach używaj też specyfikacji |
 | [Szkic standardu: `expected`](https://eel.is/c++draft/expected) | Dokładne wymagania typów i operacji; szkic jest aktualizowany i może wykraczać poza C++23 |
 | [GCC / libstdc++ - status C++23](https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html#status.iso.2023) | Dostępność `expected` i operacji monadycznych w bibliotece GCC |
 | [Compiler Explorer](https://godbolt.org/) | Uruchamianie pojedynczych przykładów i oglądanie komunikatów kompilatora |
