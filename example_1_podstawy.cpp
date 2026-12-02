@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 
-std::expected<double, std::string> podziel(double a, double b)
+std::expected<double, std::string> divide(double a, double b)
 {
     if (b == 0)
         return std::unexpected("Nie mozna dzielic przez zero");
@@ -12,11 +12,11 @@ std::expected<double, std::string> podziel(double a, double b)
 int main()
 {
     for (double b : {2, 0}) {
-        auto wynik = podziel(10, b);
+        auto result = divide(10, b);
 
-        if (wynik)
-            std::cout << "Wynik: " << *wynik << '\n';
+        if (result)
+            std::cout << "Wynik: " << *result << '\n';
         else
-            std::cout << "Blad: " << wynik.error() << '\n';
+            std::cout << "Blad: " << result.error() << '\n';
     }
 }

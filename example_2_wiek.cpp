@@ -3,23 +3,23 @@
 
 enum class BladWieku { ujemny, zaDuzy };
 
-std::expected<int, BladWieku> sprawdzWiek(int wiek)
+std::expected<int, BladWieku> validateAge(int age)
 {
-    if (wiek < 0)
+    if (age < 0)
         return std::unexpected(BladWieku::ujemny);
-    if (wiek > 150)
+    if (age > 150)
         return std::unexpected(BladWieku::zaDuzy);
-    return wiek;
+    return age;
 }
 
 int main()
 {
-    for (int wiek : {20, -3, 200}) {
-        auto wynik = sprawdzWiek(wiek);
+    for (int age : {20, -3, 200}) {
+        auto result = validateAge(age);
 
-        if (wynik)
-            std::cout << "Wiek: " << *wynik << '\n';
-        else if (wynik.error() == BladWieku::ujemny)
+        if (result)
+            std::cout << "Wiek: " << *result << '\n';
+        else if (result.error() == BladWieku::ujemny)
             std::cout << "Wiek nie moze byc ujemny\n";
         else
             std::cout << "Wiek jest za duzy\n";

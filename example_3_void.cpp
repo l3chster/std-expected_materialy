@@ -2,7 +2,7 @@
 #include <iostream>
 #include <string>
 
-std::expected<void, std::string> sprawdzLogin(const std::string& login)
+std::expected<void, std::string> validateLogin(const std::string& login)
 {
     if (login.size() < 3)
         return std::unexpected("Login musi miec co najmniej 3 znaki");
@@ -12,11 +12,11 @@ std::expected<void, std::string> sprawdzLogin(const std::string& login)
 int main()
 {
     for (const std::string login : {"ala", "ab"}) {
-        auto wynik = sprawdzLogin(login);
+        auto result = validateLogin(login);
 
-        if (wynik)
+        if (result)
             std::cout << login << ": poprawny login\n";
         else
-            std::cout << login << ": " << wynik.error() << '\n';
+            std::cout << login << ": " << result.error() << '\n';
     }
 }

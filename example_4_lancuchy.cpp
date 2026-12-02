@@ -2,30 +2,30 @@
 #include <iostream>
 #include <string>
 
-std::expected<int, std::string> sprawdzPunkty(int punkty)
+std::expected<int, std::string> validatePoints(int points)
 {
-    if (punkty < 0 || punkty > 100)
+    if (points < 0 || points > 100)
         return std::unexpected("Punkty musza byc od 0 do 100");
-    return punkty;
+    return points;
 }
 
-std::expected<int, std::string> sprawdzZaliczenie(int punkty)
+std::expected<int, std::string> validatePassingScore(int points)
 {
-    if (punkty < 50)
+    if (points < 50)
         return std::unexpected("Za malo punktow na zaliczenie");
-    return punkty;
+    return points;
 }
 
 int main()
 {
-    for (int punkty : {80, 30, 120}) {
-        auto wynik = sprawdzPunkty(punkty)
-            .and_then(sprawdzZaliczenie)
+    for (int points : {80, 30, 120}) {
+        auto result = validatePoints(points)
+            .and_then(validatePassingScore)
             .transform([](int p) { return "Zaliczone, punkty: " + std::to_string(p); });
 
-        if (wynik)
-            std::cout << *wynik << '\n';
+        if (result)
+            std::cout << *result << '\n';
         else
-            std::cout << wynik.error() << '\n';
+            std::cout << result.error() << '\n';
     }
 }
